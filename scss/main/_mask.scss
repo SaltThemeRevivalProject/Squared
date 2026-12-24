@@ -21,3 +21,38 @@ foreignObject[mask*="url(#"] {
 	-webkit-mask: none;
 	border-radius: var(--squared-radius);
 }
+
+// Profile outline not being rounded fix
+// Thanks to lefizolof on Discord
+.fill_vNEdYY {
+	-webkit-mask-image:
+		linear-gradient(
+			to right,
+			#000 0,
+			#000 calc(var(--custom-cutout-x) - var(--custom-cutout-radius)),
+			transparent calc(var(--custom-cutout-x) - var(--custom-cutout-radius)),
+			transparent calc(var(--custom-cutout-x) + var(--custom-cutout-radius)),
+			#000 calc(var(--custom-cutout-x) + var(--custom-cutout-radius))
+		),
+		linear-gradient(
+			to bottom,
+			#000 0,
+			#000 calc(var(--custom-cutout-y) - var(--custom-cutout-radius)),
+			transparent calc(var(--custom-cutout-y) - var(--custom-cutout-radius))
+		);
+	mask-image:
+		linear-gradient(
+			to right,
+			#000 0,
+			#000 calc(var(--custom-cutout-x) - var(--custom-cutout-radius)),
+			transparent calc(var(--custom-cutout-x) - var(--custom-cutout-radius)),
+			transparent calc(var(--custom-cutout-x) + var(--custom-cutout-radius)),
+			#000 calc(var(--custom-cutout-x) + var(--custom-cutout-radius))
+		),
+		linear-gradient(
+			to bottom,
+			#000 0,
+			#000 calc(var(--custom-cutout-y) - var(--custom-cutout-radius)),
+			transparent calc(var(--custom-cutout-y) - var(--custom-cutout-radius))
+		);
+}
